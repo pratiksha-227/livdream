@@ -1,0 +1,149 @@
+/* Payment Form Styles */
+.advance-payment-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.payment {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e1e5e9;
+}
+
+.option-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.input {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+.payment-option:hover {
+    background: #e9ecef;
+}
+
+.payment-option input[type="radio"] {
+    margin: 0;
+}
+
+.payment-option span {
+    font-weight: 500;
+    color: #495057;
+}
+
+/* Previous Payments Section */
+.previous-payments-container {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-left: 4px solid #28a745;
+}
+
+/* Remaining Amount Section */
+.remaining-amt-container {
+    background: linear-gradient(135deg, #e7f3ff 0%, #d1ecf1 100%);
+    border-left: 4px solid #007bff;
+}
+
+/* Button Styles */
+.btn-confirm {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-confirm:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+.btn-outline-secondary {
+    border: 2px solid #6c757d;
+    color: #6c757d;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+    background: #6c757d;
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Modal Styles */
+#confirmationModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .advance-payment-container {
+        padding: 10px;
+    }
+    
+    .payment {
+        width: 100% !important;
+    }
+    
+    .footer-options-container {
+        flex-direction: column;
+        gap: 15px !important;
+    }
+    
+    .btn-confirm, .btn-outline-secondary {
+        width: 100% !important;
+    }
+}
+
+/* Amount formatting */
+.amount-display {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+.amount-positive {
+    color: #28a745;
+}
+
+.amount-negative {
+    color: #dc3545;
+}
+
+.amount-zero {
+    color: #6c757d;
+} 

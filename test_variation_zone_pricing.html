@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Variation Zone Pricing</title>
+    <style>
+        .form-check { margin-bottom: 10px; }
+        .zone-price-input { margin-left: 20px; }
+        .d-none { display: none; }
+        .zone-price-field { width: 150px; }
+    </style>
+</head>
+<body>
+    <h1>Test Variation Zone Pricing</h1>
+    
+    <div id="variationZonePricing">
+        <h3>Zone-Wise Pricing (For This Variation)</h3>
+        
+        <!-- Zone 1 -->
+        <div class="form-check">
+            <input class="form-check-input variation-zone-checkbox" 
+                type="checkbox" 
+                data-zone-id="1">
+            <label class="form-check-label">
+                Zone 1
+            </label>
+            <div class="zone-price-input d-none" id="zone_price_1">
+                <div>
+                    <label>Price</label>
+                    <input type="number" min="0" step="0.01" class="zone-price-field" placeholder="Enter price"
+                    name="variations[0][zone_prices][1]">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Zone 2 -->
+        <div class="form-check">
+            <input class="form-check-input variation-zone-checkbox" 
+                type="checkbox" 
+                data-zone-id="2">
+            <label class="form-check-label">
+                Zone 2
+            </label>
+            <div class="zone-price-input d-none" id="zone_price_2">
+                <div>
+                    <label>Price</label>
+                    <input type="number" min="0" step="0.01" class="zone-price-field" placeholder="Enter price"
+                    name="variations[0][zone_prices][2]">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Zone 3 -->
+        <div class="form-check">
+            <input class="form-check-input variation-zone-checkbox" 
+                type="checkbox" 
+                data-zone-id="3">
+            <label class="form-check-label">
+                Zone 3
+            </label>
+            <div class="zone-price-input d-none" id="zone_price_3">
+                <div>
+                    <label>Price</label>
+                    <input type="number" min="0" step="0.01" class="zone-price-field" placeholder="Enter price"
+                    name="variations[0][zone_prices][3]">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <button onclick="testZonePricing()">Test Zone Pricing Collection</button>
+    
+    <div id="result"></div>
+    
+    <script>
+        // Zone ID to Name mapping
+        const zoneIdToName = {
+            '1': 'Zone 1',
+            '2': 'Zone 2', 
+            '3': 'Zone 3'
+        };
+        
+        // Set up event listeners for variation zone checkboxes
+        document.querySelectorAll('#variationZonePricing .variation-zone-checkbox').forEach(cb => {
+            cb.addEventListener('change', function() {
+                let priceContainer = this.closest('.form-check').querySelector('.zone-price-input');
+                let priceField = this.closest('.form-check').querySelector('.zone-price-field');
+                const isChecked = this.checked;
+                const zoneId = this.getAttribute('data-zone-id');
+                
+                console.log(`Variation zone checkbox changed: zone ${zoneId}, checked: ${isChecked}`);
+                
+                priceContainer.classList.toggle('d-none', !isChecked);
+                if (isChecked) {
+                    if (!priceField.value || priceField.value === '0') {
+                        priceField.value = '1.0';
+                    }
+                    priceField.required = true;
+                    console.log(`Zone ${zoneId} price field value set to: ${priceField.value}`);
+                } else {
+                    priceField.required = false;
+                    priceField.value = '';
+                    console.log(`Zone ${zoneId} price field cleared`);
+                }
+            });
+        });
+        
+        function testZonePricing() {
+            let zonePrices = {};
+            
+            // Collect zone pricing data
+            document.querySelectorAll('.variation-zone-checkbox').forEach(checkbox => {
+                if (checkbox.checked) {
+                    const zoneId = checkbox.getAttribute('data-zone-id');
+                    const priceInput = checkbox.closest('.form-check').querySelector('.zone-price-field');
+                    if (priceInput) {
+                        const val = priceInput.value;
+                        // If empty, send 1.0 as multiplier flag; else send entered value
+                        zonePrices[zoneId] = (val === '' || val === null) ? '1.0' : val;
+                    }
+                }
+            });
+            
+            console.log('Collected zone prices for variation:', zonePrices);
+            
+            // Display result
+            const resultDiv = document.getElementById('result');
+            let html = '<h3>Collected Zone Prices:</h3>';
+            if (Object.keys(zonePrices).length > 0) {
+                html += '<ul>';
+                Object.keys(zonePrices).forEach(zoneId => {
+                    html += `<li>${zoneIdToName[zoneId] || zoneId}: ${zonePrices[zoneId]}</li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<p>No zone prices selected</p>';
+            }
+            resultDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
+
